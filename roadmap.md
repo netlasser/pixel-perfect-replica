@@ -1,5 +1,6 @@
-# Wander Far
+# Eagle Travel and Tour
 
-- [x] Recreate the editorial headline, tabs, and search panel.
-- [x] Add original fjord photo and looping video with reduced-motion support.
-- [x] Verify desktop, mobile, and search interactions.
+- [ ] Replace the fictional travel page with Eagle’s editorial homepage and supporting pages.
+- [ ] Build service-specific trip details, editable review, and honest prepared-brief continuation.
+- [ ] Verify trip brief flows, desktop and mobile layouts, and validation rules.
+- [ ] Configure contact delivery after Eagle supplies an official contact channel (waiting for owner).
