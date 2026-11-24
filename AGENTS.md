@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the travel experience in the TanStack index route with shared CSS design tokens and shadcn controls; the supported app runtime must remain intact.
+- Store supplied media and standalone fonts through asset pointers, and gate decorative video behind the reduced-motion preference; this keeps the repository light and motion accessible.
