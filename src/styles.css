@@ -227,6 +227,8 @@
 .final-pass { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; background: var(--orange); color: var(--navy-deep); border-radius: 28px; padding: 48px 52px; position: relative; overflow: hidden; }
 .final-pass h2 { font-size: clamp(36px, 4.4vw, 60px); }
 .final-pass p { margin: 14px 0 0; font-size: 17px; max-width: 520px; line-height: 1.6; }
+.final-pass .eyebrow { color: var(--navy-deep); }
+.final-pass .eyebrow::before { background: var(--navy-deep); }
 .final-pass .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .final-pass .actions > * { height: 50px; border-radius: 999px; padding-inline: 24px; font-size: 15px; }
 
@@ -290,6 +292,15 @@
   .service-grid { grid-template-columns: repeat(3, 1fr); }
   .why-grid { grid-template-columns: 1fr 1fr; } .why-grid article:nth-child(2) { border-right: 0; margin-right: 0; }
   .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .pass { grid-template-columns: minmax(0, 1fr) 180px; }
+  .pass::before, .pass::after { right: 166px; }
+  .pass-main { padding: 20px 18px; }
+  .pass-stub { padding: 20px 16px; }
+  .pass-tabs { flex-wrap: nowrap; gap: 2px; }
+  .pass-tabs button { padding-inline: 10px; }
+  .pass-field { padding-inline: 10px; }
 }
 @media (max-width: 900px) {
   .desktop-nav { display: none; } .header-actions { margin-left: auto; } .mobile-menu-button { display: inline-flex; } .mobile-nav { display: flex; }
