@@ -107,6 +107,8 @@
   * { border-color: var(--color-border); }
   body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); margin: 0; }
   :lang(am) { font-family: var(--font-ethiopic); }
+  :lang(am) .display, :lang(am) .dest-info h3, :lang(am) .service-card h3, :lang(am) .why-grid h3 { letter-spacing: 0; line-height: 1.3; }
+  :lang(am) .eyebrow, :lang(am) .pass-field > span, :lang(am) .stub-label { letter-spacing: .04em; }
 }
 
 /* ---------- Eagle "Your Boarding Pass" foundation ---------- */
@@ -120,13 +122,10 @@
 
 /* header */
 .eagle-header { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--background) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-.eagle-header-inner { height: 76px; display: flex; align-items: center; gap: 28px; }
-.eagle-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; flex-shrink: 0; }
-.eagle-mark { width: 38px; height: 38px; border-radius: 10px; background: var(--navy); color: var(--orange); display: grid; place-items: center; }
-.eagle-mark svg { width: 22px; height: 22px; }
-.eagle-wordmark-text { display: flex; flex-direction: column; line-height: 1; }
-.eagle-wordmark strong { font-family: var(--font-display); font-size: 21px; letter-spacing: -0.02em; }
-.eagle-wordmark small { font-size: 10px; font-weight: 600; letter-spacing: .18em; color: var(--muted-foreground); margin-top: 4px; }
+.eagle-header-inner { height: 82px; display: flex; align-items: center; gap: 24px; }
+.eagle-wordmark { display: inline-flex; align-items: center; color: var(--navy); text-decoration: none; flex-shrink: 0; }
+.eagle-mark { width: 184px; height: 68px; display: flex; align-items: center; flex-shrink: 0; }
+.eagle-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .desktop-nav { display: flex; gap: 26px; margin-inline: auto; }
 .desktop-nav a { font-size: 14px; font-weight: 500; color: var(--body-ink); text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
 .desktop-nav a:hover, .desktop-nav .nav-current { color: var(--navy); border-color: var(--orange); }
@@ -137,6 +136,8 @@
 .mobile-menu-button, .mobile-nav { display: none; }
 .mobile-nav { flex-direction: column; padding: 8px 0 20px; border-top: 1px solid var(--border); }
 .mobile-nav a { display: flex; justify-content: space-between; padding: 14px 0; font-size: 17px; font-weight: 500; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--border); }
+.mobile-language { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px 14px; color: var(--body-ink); font-size: 14px; }
+.mobile-lang-select { width: 150px; background: var(--card); }
 
 /* hero */
 .hero { position: relative; padding-block: 56px 72px; }
@@ -235,8 +236,7 @@
 /* footer */
 .eagle-footer { background: var(--navy-deep); color: var(--primary-foreground); padding-block: 64px 28px; }
 .eagle-footer .eagle-wordmark { color: var(--primary-foreground); }
-.eagle-footer .eagle-wordmark small { color: var(--on-navy-muted); }
-.eagle-footer .eagle-mark { background: var(--orange); color: var(--navy-deep); }
+.eagle-footer .eagle-mark { width: 210px; height: 82px; padding: 8px 12px; border-radius: 12px; background: var(--card); }
 .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid var(--navy-line); }
 .footer-top p { color: var(--on-navy-muted); line-height: 1.7; font-size: 14px; max-width: 300px; }
 .footer-col h4 { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); margin: 6px 0 16px; }
@@ -288,7 +288,8 @@
 .brief-dialog h2 { color: var(--navy); }
 
 @media (max-width: 1100px) {
-  .desktop-nav { gap: 18px; } .lang-select { display: none; }
+  .desktop-nav { gap: 14px; } .desktop-nav a { font-size: 13px; }
+  .eagle-mark { width: 154px; } .header-actions { gap: 6px; } .lang-select { font-size: 12px; padding-inline: 10px; }
   .service-grid { grid-template-columns: repeat(3, 1fr); }
   .why-grid { grid-template-columns: 1fr 1fr; } .why-grid article:nth-child(2) { border-right: 0; margin-right: 0; }
   .steps { grid-template-columns: 1fr 1fr; }
@@ -312,7 +313,8 @@
 }
 @media (max-width: 640px) {
   .page-width { width: calc(100% - 32px); }
-  .eagle-header-inner { height: 66px; } .header-cta { height: 38px; padding-inline: 14px; font-size: 13px; } .eagle-wordmark small { display: none; }
+  .eagle-header-inner { height: 68px; gap: 10px; } .header-cta { height: 38px; padding-inline: 14px; font-size: 13px; }
+  .eagle-mark { width: 142px; height: 56px; } .header-actions > .lang-select { display: none; }
   .hero { padding-block: 32px 56px; } .hero-lede { font-size: 16px; }
   .pass { grid-template-columns: 1fr; } .pass::before, .pass::after { display: none; }
   .pass-main { padding: 18px 16px; } .pass-fields { grid-template-columns: 1fr; }

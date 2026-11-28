@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { translations, type SiteCopy } from "@/lib/i18n";
 
 // Add only owner-approved business details here; an empty channel is never a delivery destination.
 export const eagleContact: { whatsapp: string; phone: string; email: string; offices: string[] } = {
@@ -6,11 +7,11 @@ export const eagleContact: { whatsapp: string; phone: string; email: string; off
 };
 
 export const services = [
-  { name: "Flights", description: "Route options and fare guidance for your dates.", icon: "plane" },
-  { name: "Visa assistance", description: "Guidance on organizing your application file. Final decisions remain with the relevant authorities.", icon: "passport" },
-  { name: "Tours", description: "Travel experiences planned around your destination, dates and interests.", icon: "compass" },
-  { name: "Hotels", description: "Accommodation options that fit your destination and stay.", icon: "bed" },
-  { name: "Car rental", description: "Ground transport for the practical parts of your itinerary.", icon: "car" },
+  { name: "Flights", icon: "plane" },
+  { name: "Visa assistance", icon: "passport" },
+  { name: "Tours", icon: "compass" },
+  { name: "Hotels", icon: "bed" },
+  { name: "Car rental", icon: "car" },
 ] as const;
 export type Service = (typeof services)[number]["name"];
 export const serviceNames = services.map((service) => service.name);
@@ -48,36 +49,38 @@ export const initialBrief: TripBrief = {
   start: "", end: "", purpose: "", preparation: "", interests: "", accommodation: "", pickup: "", transport: "", notes: "", name: "", phone: "", email: "",
 };
 
-export function briefRows(brief: TripBrief): [string, string][] {
-  const rows: [string, string][] = [["Services", brief.services.join(", ")], ["Destination", brief.destination]];
-  if (brief.services.includes("Flights")) rows.push(["From", brief.origin || "To be discussed"], ["Journey", brief.journey]);
-  rows.push(["Travel period", [brief.start, needsEndDate(brief) ? brief.end : ""].filter(Boolean).join(" – ") || brief.period || "Dates to be discussed"], ["Travelers", String(brief.travelers)]);
-  if (brief.period && brief.start) rows.push(["Date flexibility", brief.period]);
-  if (brief.services.includes("Visa assistance")) rows.push(["Travel purpose", brief.purpose || "To be discussed"], ["Visa preparation", brief.preparation || "To be discussed"]);
-  if (brief.services.includes("Tours")) rows.push(["Interests", brief.interests || "To be discussed"]);
-  if (brief.services.includes("Tours") || brief.services.includes("Hotels")) rows.push(["Accommodation", brief.accommodation || "To be discussed"]);
-  if (brief.services.includes("Car rental")) rows.push(["Pickup location", brief.pickup || "To be discussed"]);
-  if (brief.services.includes("Car rental") || brief.services.includes("Tours")) rows.push(["Transport needs", brief.transport || "To be discussed"]);
-  if (brief.notes) rows.push(["Additional requirements", brief.notes]);
-  rows.push(["Name", brief.name]);
-  if (brief.phone) rows.push(["Phone", brief.phone]);
-  if (brief.email) rows.push(["Email", brief.email]);
+export function briefRows(brief: TripBrief, copy: SiteCopy = translations.en): [string, string][] {
+  const text = copy.brief;
+  const localizedServices = brief.services.map((service) => copy.services[service]).join("، ");
+  const rows: [string, string][] = [[text.rows.services, localizedServices], [text.rows.destination, brief.destination]];
+  if (brief.services.includes("Flights")) rows.push([text.rows.from, brief.origin || text.toDiscuss], [text.rows.journey, text.journey[brief.journey]]);
+  rows.push(
+    [text.rows.period, [brief.start, needsEndDate(brief) ? brief.end : ""].filter(Boolean).join(" – ") || brief.period || text.datesToDiscuss],
+    [text.rows.travelers, String(brief.travelers)],
+  );
+  if (brief.period && brief.start) rows.push([text.rows.flexibility, brief.period]);
+  if (brief.services.includes("Visa assistance")) rows.push([text.rows.purpose, brief.purpose || text.toDiscuss], [text.rows.preparation, brief.preparation || text.toDiscuss]);
+  if (brief.services.includes("Tours")) rows.push([text.rows.interests, brief.interests || text.toDiscuss]);
+  if (brief.services.includes("Tours") || brief.services.includes("Hotels")) rows.push([text.rows.accommodation, brief.accommodation || text.toDiscuss]);
+  if (brief.services.includes("Car rental")) rows.push([text.rows.pickup, brief.pickup || text.toDiscuss]);
+  if (brief.services.includes("Car rental") || brief.services.includes("Tours")) rows.push([text.rows.transport, brief.transport || text.toDiscuss]);
+  if (brief.notes) rows.push([text.rows.notes, brief.notes]);
+  rows.push([text.rows.name, brief.name]);
+  if (brief.phone) rows.push([text.rows.phone, brief.phone]);
+  if (brief.email) rows.push([text.rows.email, brief.email]);
   return rows;
 }
 
-export function briefMessage(brief: TripBrief) {
-  return `Hello Eagle Travel. I would like help with this trip.\n\n${briefRows(brief).map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nThis is a trip inquiry, not a confirmed booking.`;
+export function briefMessage(brief: TripBrief, copy: SiteCopy = translations.en) {
+  return `${copy.brief.greeting}\n\n${briefRows(brief, copy).map(([label, value]) => `${label}: ${value}`).join("\n")}\n\n${copy.brief.inquiry}`;
 }
-export function whatsappLink(brief: TripBrief, number: string) {
+export function whatsappLink(brief: TripBrief, number: string, copy: SiteCopy = translations.en) {
   const parsed = briefSchema.safeParse(brief);
   const digits = number.replace(/[+\s()-]/g, "");
   if (!parsed.success || !/^\d{7,15}$/.test(digits)) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(briefMessage(parsed.data))}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(briefMessage(parsed.data, copy))}`;
 }
 
-export const processSteps = [
-  ["Tell us about your journey", "Share your destination, dates, travelers and the help you need."],
-  ["Review the details", "Check the trip brief before sending it."],
-  ["Receive suitable options", "An Eagle advisor reviews the request and discusses practical options."],
-  ["Continue toward purchase", "Choose an option, confirm the next step and complete the approved payment process when applicable."],
-] as const;
+export function translateBriefError(message: string, copy: SiteCopy) {
+  return copy.brief.validation[message as keyof SiteCopy["brief"]["validation"]] ?? message;
+}
