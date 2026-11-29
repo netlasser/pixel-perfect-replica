@@ -7,4 +7,6 @@
 - [x] Add the supplied logo to brand placements and the browser icon.
 - [x] Translate the complete site and trip-brief flow into Amharic with a persistent language switch.
 - [x] Verify logo rendering, English/Amharic switching, mobile navigation, and translated form validation.
+- [ ] Give every supporting page a distinctive bilingual layout and practical, topic-specific content.
+- [ ] Verify every page on desktop/mobile and service-specific inquiry links.
 - [ ] Configure contact delivery after Eagle supplies an official contact channel (waiting for owner).
